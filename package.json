@@ -6,11 +6,10 @@
   "dependencies": {
     "bootstrap": "^5.3.2",
     "bootswatch": "^5.3.2",
-    "preact": "^10.19.2",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "preact": "^11.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "reflect-metadata": "^0.1.13",
-    "rxjs": "^7.8.1",
     "tsyringe": "^4.8.0",
     "workbox-cacheable-response": "^7.0.0",
     "workbox-expiration": "^7.0.0",
@@ -20,7 +19,6 @@
   },
   "description": "",
   "devDependencies": {
-    "@types/dom-screen-wake-lock": "^1.0.3",
     "@fullhuman/postcss-purgecss": "^5.0.0",
     "@rollup/plugin-alias": "^5.0.1",
     "@rollup/plugin-commonjs": "^25.0.7",
@@ -28,9 +26,10 @@
     "@rollup/plugin-replace": "^5.0.5",
     "@rollup/plugin-terser": "^0.4.4",
     "@rollup/plugin-typescript": "^11.1.5",
+    "@types/dom-screen-wake-lock": "^1.0.3",
     "@types/node": "^20.9.0",
-    "@types/react": "^18.2.37",
-    "@types/react-dom": "^18.2.15",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.16",
     "cross-env": "^7.0.3",
     "cssnano": "^6.0.1",
@@ -40,7 +39,8 @@
     "gulp-htmlmin": "^5.0.1",
     "gulp-postcss": "^9.0.1",
     "rollup": "^3.29.4",
-    "sass": "^1.69.5"
+    "sass": "^1.69.5",
+    "tslib": "^2.9.1"
   },
   "keywords": [],
   "license": "ISC",
@@ -49,7 +49,7 @@
   "private": true,
   "scripts": {
     "build": "cross-env NODE_ENV=production gulp default",
-    "dev": "cross-env NODE_ENV=development gulp dev"
+    "dev": "cross-env NODE_ENV=development gulp dev && live-server dist --port=3000 -open=/"
   },
   "type": "module",
   "version": "1.0.0"

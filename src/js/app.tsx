@@ -1,8 +1,8 @@
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 
 import { AppComponent } from "components/AppComponent";
 
-ReactDOM.render(<AppComponent />, document.body);
+createRoot(document.body).render(<AppComponent />);
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./service-worker.js");
