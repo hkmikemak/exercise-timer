@@ -1,37 +1,16 @@
-import { FC, useState } from "react";
+import { FC } from "react";
 import { TimeComponent } from "./TimerComponent";
+import { TimerService } from "../services/timerService";
+import { useTimer } from "../hooks/useTimer";
 
 const AppComponent: FC = () => {
-  const [isPaused, setIsPaused] = useState<boolean>(true);
-  const [exerciseDurationInSeconds, setExerciseDurationInSeconds] = useState<number>(60);
-  const [restDurationInSeconds, setRestDurationInSeconds] = useState<number>(15);
-
-  const onExerciseDurationChanged = (value: string | number) => {
-    const valueNumber = Number(value);
-
-    if (!isNaN(valueNumber) && valueNumber >= 10) {
-      setIsPaused(true);
-      setExerciseDurationInSeconds(valueNumber);
-    }
-  };
-
-  const onRestDurationChanged = (value: string | number) => {
-    const valueNumber = Number(value);
-
-    if (!isNaN(valueNumber) && valueNumber >= 10) {
-      setIsPaused(true);
-      setRestDurationInSeconds(valueNumber);
-    }
-  };
+  const timer = TimerService.getInstance();
+  const { isPaused, exerciseDurationInSeconds, restDurationInSeconds } = useTimer();
 
   return (
     <>
       <main className="flex-grow-1 d-flex flex-column align-items-center justify-content-center">
-        <TimeComponent
-          exerciseDurationInSeconds={exerciseDurationInSeconds}
-          isPaused={isPaused}
-          restDurationInSeconds={restDurationInSeconds}
-        />
+        <TimeComponent />
       </main>
       <footer>
         <div className="d-flex flex-column flex-md-row">
@@ -44,7 +23,7 @@ const AppComponent: FC = () => {
               min="10"
               value={exerciseDurationInSeconds}
               onChange={e => {
-                onExerciseDurationChanged(e.target.value);
+                timer.setExerciseDuration(Number(e.target.value));
               }}
             />
             <div className="input-group-append">
@@ -52,7 +31,7 @@ const AppComponent: FC = () => {
                 className="btn btn-outline-primary"
                 type="button"
                 onClick={() => {
-                  onExerciseDurationChanged(exerciseDurationInSeconds + 1);
+                  timer.setExerciseDuration(exerciseDurationInSeconds + 1);
                 }}>
                 🔼
               </button>
@@ -60,7 +39,7 @@ const AppComponent: FC = () => {
                 className="btn btn-outline-primary"
                 type="button"
                 onClick={() => {
-                  onExerciseDurationChanged(exerciseDurationInSeconds - 1);
+                  timer.setExerciseDuration(exerciseDurationInSeconds - 1);
                 }}>
                 🔽
               </button>
@@ -75,7 +54,7 @@ const AppComponent: FC = () => {
               min="10"
               value={restDurationInSeconds}
               onChange={e => {
-                onRestDurationChanged(e.target.value);
+                timer.setRestDuration(Number(e.target.value));
               }}
             />
             <div className="input-group-append">
@@ -83,7 +62,7 @@ const AppComponent: FC = () => {
                 className="btn btn-outline-primary"
                 type="button"
                 onClick={() => {
-                  onRestDurationChanged(restDurationInSeconds + 1);
+                  timer.setRestDuration(restDurationInSeconds + 1);
                 }}>
                 🔼
               </button>
@@ -91,7 +70,7 @@ const AppComponent: FC = () => {
                 className="btn btn-outline-primary"
                 type="button"
                 onClick={() => {
-                  onRestDurationChanged(restDurationInSeconds - 1);
+                  timer.setRestDuration(restDurationInSeconds - 1);
                 }}>
                 🔽
               </button>
@@ -102,7 +81,7 @@ const AppComponent: FC = () => {
           className={["btn", "w-100", "mb-3", isPaused ? "btn-primary" : "btn-danger"].join(" ")}
           type="button"
           onClick={() => {
-            setIsPaused(oldValue => !oldValue);
+            timer.togglePause();
           }}>
           {isPaused ? "Start / Resume" : "Pause"}
         </button>
